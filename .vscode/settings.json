@@ -127,4 +127,16 @@
         "**/obj/**": true,
         "**/packages/**": true,
     },
+    "chatgpt.openOnStartup": true,
+    "workbench.editor.doubleClickTabToToggleEditorGroupSizes": "maximize",
+    "C_Cpp.files.exclude": {
+<Question ID="1" Shortcut="Q1" Order="" ElementType="question" QuestionType="open" Anonymity="1" AllowDK="1" Translated="0" >
+<LongCaption>_DEBUG</LongCaption>
+<Routings>
+</Routings>
+</Question>
+
+        "**/.vscode": true,
+        "**/.vs": true
+    },
 }
