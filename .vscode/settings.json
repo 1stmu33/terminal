@@ -127,16 +127,45 @@
         "**/obj/**": true,
         "**/packages/**": true,
     },
-    "chatgpt.openOnStartup": true,
-    "workbench.editor.doubleClickTabToToggleEditorGroupSizes": "maximize",
-    "C_Cpp.files.exclude": {
-<Question ID="1" Shortcut="Q1" Order="" ElementType="question" QuestionType="open" Anonymity="1" AllowDK="1" Translated="0" >
-<LongCaption>_DEBUG</LongCaption>
-<Routings>
-</Routings>
-</Question>
-
-        "**/.vscode": true,
-        "**/.vs": true
-    },
 }
+// search-code.js
+import { Octokit
+} from "@octokit/core";
+
+const token = process.env.GITHUB_TOKEN;
+if (!token) {
+  console.error("Set GITHUB_TOKEN in the environment and re-run.");
+  process.exit(1);
+}
+
+const octokit = new Octokit({ auth: token
+});
+
+async function main() {
+  try {
+        // Change q to whatever search you need (required)
+    const q = 'console.log language:js'; // example query
+    const res = await octokit.request("GET /search/code",
+        {
+      q,
+      headers: {
+                "X-GitHub-Api-Version": "2022-11-28",
+            },
+      per_page: 30,
+        });
+
+    console.log("total_count:", res.data.total_count);
+    console.log("items (first page):");
+    for (const item of res.data.items) {
+      console.log(`- ${item.repository.full_name
+            }:${item.path
+            } (score=${item.score
+            })`);
+        }
+    } catch (err) {
+    console.error("Request failed:", err.message ?? err);
+    process.exitCode = 2;
+    }
+}
+
+main();
